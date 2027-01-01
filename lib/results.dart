@@ -142,6 +142,12 @@ class Results extends StatelessWidget {
     ),
     body: SafeArea(
       child: page([
+        if (estimate is SteelEstimate)
+          FilledButton.icon(
+            onPressed: () => openCutting(context, estimate as SteelEstimate),
+            icon: const Icon(Icons.content_cut),
+            label: const Text('View Cutting Plan'),
+          ),
         ...switch (estimate) {
           SteelEstimate s => steelDetails(s),
           BrickEstimate b => brickDetails(b),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'forms.dart';
 import 'estimates.dart';
 import 'room_plan.dart';
+import 'cutting_screen.dart';
 
 part 'results.dart';
 
@@ -138,8 +139,13 @@ class _HomeState extends State<Home> {
               ),
             ),
           ),
+        OutlinedButton.icon(
+          onPressed: () => openCutting(context),
+          icon: const Icon(Icons.content_cut),
+          label: const Text('Cutting plans · வெட்டுத் திட்டம்'),
+        ),
         const Text(
-          'Works offline. Entries stay in memory until the app closes.',
+          'Calculator drafts stay in memory. Cutting progress and offcuts are saved on this device.',
         ),
       ]),
     ),
@@ -329,6 +335,12 @@ class _EditorState extends State<Editor> {
                   );
                 },
               ),
+            ),
+          if (tool == steel)
+            OutlinedButton.icon(
+              onPressed: () => openCutting(context),
+              icon: const Icon(Icons.content_cut),
+              label: const Text('Cutting plans · வெட்டுத் திட்டம்'),
             ),
           Text(
             tool == steel ? 'CUTTING SCHEDULE' : 'WALL DIMENSIONS',

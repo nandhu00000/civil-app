@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import 'forms.dart';
 import 'units.dart';
+import 'cutting_screen.dart';
 
 class Room {
   Room(this.number) : _inFeet = true, length = '', width = '';
@@ -288,6 +289,20 @@ class _RoomPlanScreenState extends State<RoomPlanScreen> {
                   const Text(
                     'Each room is shown separately. The grid is a drawing guide only. Do not use this sketch for construction.',
                   ),
+                  if (dims != null)
+                    OutlinedButton.icon(
+                      onPressed: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => CuttingStudio(
+                            room:
+                                '${room.title} · ${room.length} × ${room.width} ft',
+                          ),
+                        ),
+                      ),
+                      icon: const Icon(Icons.content_cut),
+                      label: const Text('Enter approved cuts for this room'),
+                    ),
                 ],
               ),
             ),
